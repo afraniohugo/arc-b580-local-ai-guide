@@ -4,16 +4,15 @@ Many Arc B580 owners keep an older secondary GPU installed in the same Windows P
 
 ---
 
-## 1. Strata Hardware Detection May Skip the Arc B580
+## 1. Strata Hardware Detection on Mixed-GPU Windows
 
-When calling Strata's hardware status check on our mixed-GPU Windows 11 system:
-- `display_adapters` correctly listed **both**:
-  - `Intel(R) Arc(TM) B580 Graphics` (`32.0.101.9261`)
-  - `NVIDIA GeForce GTX 1070 Ti` (`32.0.15.8278`)
-- Yet `gpus[]` listed **only** the 8 GB `NVIDIA GeForce GTX 1070 Ti`, set `engine_vendor: "nvidia"`, and emitted the recommendation warning:
+Detection behavior depends on the Strata version/tooling you call:
+- **Older checkouts / `strata_status` wrapper:** `display_adapters` correctly listed both `Intel(R) Arc(TM) B580 Graphics` (`32.0.101.9261`) and `NVIDIA GeForce GTX 1070 Ti` (`32.0.15.8278`), yet `gpus[]` listed **only** the 8 GB `NVIDIA GeForce GTX 1070 Ti`, set `engine_vendor: "nvidia"`, and emitted the warning:
   > *"less than 12 GB of VRAM: it runs, but slowly (most experts stay on the CPU)"*
+- **Verified fix in Strata `0.1.94` (`setup.py`):** on the exact same Windows 11 mixed-GPU PC (`Arc B580 12 GB` + `GTX 1070 Ti 8 GB`), `0.1.94`'s `setup.py` for NemoChonk **correctly selected and detected**:
+  > `[ok] Intel Arc: Intel(R) Arc(TM) B580 Graphics (12 GB)`
 
-**Workaround:** Do not rely on auto-detection on mixed Intel + NVIDIA Windows systems. Explicitly select the Intel SYCL backend (`--backend intel` or `ONEAPI_DEVICE_SELECTOR=level_zero:gpu`).
+**Workaround:** If you are on an older build/status wrapper (or hit mixed-GPU misdetection on another model family), update to `0.1.94+` or explicitly select the Intel SYCL backend (`--backend intel` or `ONEAPI_DEVICE_SELECTOR=level_zero:gpu`).
 
 ---
 

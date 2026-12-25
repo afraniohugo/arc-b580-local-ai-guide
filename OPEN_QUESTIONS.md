@@ -21,9 +21,10 @@ Since this project is built with AI assistance by a non-programmer learning as w
 - **What we saw:** On `strata-nemochonk 0.1.94` with NemoChonk-95B `IQ3_XXS`, defaults gave only **`6.7–8.4 tok/s`** decode. Adding `NCSY_CPU_MOE=1`, `NCSY_STAGE_PINNED=1`, `NCSY_CPU_THREADS=24`, and `--reserve-gib 0.25` jumped decode to **`19.3–20.9 tok/s`** (`35.0` short) with **zero SSD reads** and `6/6` quality gates.
 - **How you can help:** Is there an even better threshold for `--reserve-gib` or thread count on DDR4/DDR5 systems with 12 GB Arc B580 cards, or should we ask upstream to auto-enable these flags when VRAM is ~12 GB and RAM >= 48 GB?
 
-## 4. Mixed-GPU Detection in Strata on Windows
-- **What we saw:** With both `Intel(R) Arc(TM) B580 Graphics` (12 GB) and `NVIDIA GeForce GTX 1070 Ti` (8 GB) installed, Strata's hardware status check listed both in `display_adapters`, yet `gpus[]` only exposed the 8 GB NVIDIA GPU and warned *"less than 12 GB of VRAM: it runs, but slowly"*.
-- **How you can help:** If you run a mixed Intel + NVIDIA or Intel iGPU + Arc setup on Windows, do you see the same behavior? Is there a clean upstream fix or flag we should document?
+## 4. Mixed-GPU Detection in Strata on Windows *(Partially resolved in `0.1.94`)*
+- **What we saw:** On an older checkout / status wrapper with both `Intel(R) Arc(TM) B580 Graphics` (12 GB) and `NVIDIA GeForce GTX 1070 Ti` (8 GB) installed, `display_adapters` listed both cards yet `gpus[]` only exposed the 8 GB NVIDIA GPU and warned *"less than 12 GB of VRAM: it runs, but slowly"*.
+- **Update (`0.1.94`):** On the exact same PC, `setup.py` in `0.1.94` for NemoChonk **now detects `[ok] Intel Arc: Intel(R) Arc(TM) B580 Graphics (12 GB)` properly**.
+- **How you can help:** If you run a mixed Intel + NVIDIA or Intel iGPU + Arc setup on Windows, do other model families or status helpers still misdetect the Arc card on `v0.2.43+`?
 
 ## 5. Lightweight Arc B580 Temperature Reading on Windows (No Admin / Heavy Suite)
 - **What we saw:** Windows Performance Counters cleanly give us Dedicated VRAM usage and GPU Engine utilization without `nvidia-smi` (implemented in [tools/arc_telemetry.py](tools/arc_telemetry.py)), **but GPU temperature is not exposed** there (`temp_c: null`).
