@@ -1,0 +1,27 @@
+name: Fix a Mistake or Answer an Open Question
+description: Suggest a correction to our docs/scripts or share an answer for OPEN_QUESTIONS.md.
+title: "[Fix / Answer] "
+labels: ["community-help"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping us learn! Clear, simple explanations are very appreciated since the repo owner is not a programmer.
+  - type: input
+    id: reference
+    attributes:
+      label: Related File, Section, or Open Question
+      placeholder: "e.g., OPEN_QUESTIONS.md #1 or strata/nemochonk-95b-12gb.md"
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: What Should Be Corrected or What Did You Find?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Links, Measurements, or Verification Notes (optional)
+      description: Please share links to upstream issues/PRs or sanitized output so we can verify before updating the guide.

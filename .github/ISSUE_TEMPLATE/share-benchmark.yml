@@ -1,0 +1,64 @@
+name: Share an Arc B580 Benchmark or Better Config
+description: Contribute verified Intel Arc B580 numbers or improved flags/configs (no 1-on-1 troubleshooting).
+title: "[Benchmark] "
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping the Arc B580 community! Please remove personal paths, usernames, or tokens before submitting.
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine / Backend
+      options:
+        - Strata (Windows SYCL)
+        - llama.cpp (Windows Vulkan)
+        - ComfyUI (Windows PyTorch XPU)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Exact Engine Version / Build
+      placeholder: "e.g., Strata v0.2.43 (engine 0.1.95) or llama.cpp b13708"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model Name & Quantization
+      placeholder: "e.g., Hy4.1-Flash IQ3_XXS or Gemma-4 12B Q4_K_M"
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware, OS & Driver
+      placeholder: |
+        OS: Windows 11 ...
+        GPU: Intel Arc B580 12 GB (driver ...)
+        CPU: ...
+        RAM: ... GB DDR4/DDR5
+    validations:
+      required: true
+  - type: textarea
+    id: flags
+    attributes:
+      label: Exact Flags & Environment Variables
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Measured Numbers & Quality Checks
+      placeholder: |
+        Context: ...
+        Prefill (pp): ... tok/s
+        Decode (tg): ... tok/s
+        Peak VRAM: ... GiB
+        Quality checks (e.g., parity 391, NIAH, loops, tool call, or quick_quality_bench.py table):
+    validations:
+      required: true

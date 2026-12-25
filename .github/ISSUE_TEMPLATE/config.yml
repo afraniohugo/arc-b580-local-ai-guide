@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Strata upstream issues (bugs & feature requests)
+    url: https://github.com/Niko1221/Strata/issues
+    about: Report Strata engine bugs, installation errors, or feature requests directly to the Strata maintainers.
+  - name: llama.cpp upstream issues (Vulkan / GGUF)
+    url: https://github.com/ggml-org/llama.cpp/issues
+    about: Report llama.cpp or Vulkan backend issues directly to the llama.cpp maintainers.
+  - name: ComfyUI upstream issues (XPU / workflows)
+    url: https://github.com/comfyanonymous/ComfyUI/issues
+    about: Report ComfyUI installation or node issues directly to the ComfyUI maintainers.
