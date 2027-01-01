@@ -29,6 +29,8 @@ Test bench summary: `Intel Arc B580 12 GB (bmg-g21, 456 GB/s)` · driver `32.0.1
 | **ComfyUI + PyTorch `2.14.1+xpu`** | `Wan 2.2 TI2V-5B fp16` + `FastWanFullAttn` (4-step) | `--reserve-vram 3.0`, `wan2.2_vae` | — | `1.01–3.18 s/it` (vs `37.38 s/it` GGUF Q6_K) | `480×832×49f`: T2V **`45.9 s`**, I2V **`37.1 s`**; `704×1280×49f`: **`68.6 s`** |
 | **ComfyUI + PyTorch `2.14.1+xpu`** | `Wan 2.2 A14B Q4_K_M` + `LightX2V` (4-step) | `--reserve-vram 3.0`, `wan_2.1_vae` | — | `18.5 / 17.9 s/it` | `480×832×49f`: **`214.1 s`** (`10.8 GiB` peak VRAM), cinema quality |
 
+> **NemoChonk update (Strata v0.2.45 / engine 0.1.97):** [The Strata maintainer confirmed](https://github.com/Niko1221/Strata/issues/11668#issuecomment-8185299981) that CPU expert co-execution is now enabled by default for this NemoChonk path on 12 GB Arc cards, based on our B580 testing. The numbers and manual flags in this guide are historical measurements from v0.2.42 (engine 0.1.94), not a new benchmark of the release.
+
 > **Important Strata Quality Note:** On Qwen4 `q4_lite` SYCL, our 16-case greedy test (`temp=0`) passed `8/16` (deterministic `CABD`×3) on clean `0.1.84` and `9/16` with community patches, but regressed to `6/16` (YaRN 1M) / `2/16` (no YaRN) / `4/16` (`STRATA_DETERMINISTIC=1`) and became non-deterministic on official `0.1.93`. We have not yet tested `v0.2.43` (`0.1.95`). See [strata/qwen4-35b-16k-to-1m.md](strata/qwen4-35b-16k-to-1m.md) and [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
 
 ---

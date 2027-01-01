@@ -2,6 +2,8 @@
 
 Measured on Windows 11 with **official `strata-nemochonk 0.1.94`** (from **Strata `v0.2.42`**). No custom engine rebuild was required.
 
+> **NemoChonk update (Strata v0.2.45 / engine 0.1.97):** [The Strata maintainer confirmed](https://github.com/Niko1221/Strata/issues/11668#issuecomment-8185299981) that CPU expert co-execution is now enabled by default for this NemoChonk path on 12 GB Arc cards, based on our B580 testing. The numbers and manual flags in this guide are historical measurements from v0.2.42 (engine 0.1.94), not a new benchmark of the release.
+
 ## Key Takeaway
 
 Out of the box, `strata-nemochonk 0.1.94` decoded only **`6.7–8.4 tok/s`** at 64K context on our Arc B580 12 GB bench. Enabling CPU MoE execution for non-resident experts plus pinned staging (`NCSY_CPU_MOE=1`, `NCSY_STAGE_PINNED=1`, `NCSY_CPU_THREADS=24`, `--reserve-gib 0.25`) raised decode to **`19.3–20.9 tok/s`** (**`35.0 tok/s`** short parity) and **`456.5 tok/s`** prefill — **~2.8× faster decode**, **zero SSD reads**, and **6/6 quality gates passed**.
